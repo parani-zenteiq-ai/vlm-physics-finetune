@@ -1,0 +1,1 @@
+python train_vlm.py --model_name_or_path Qwen/Qwen2-VL-7B-Instruct --train_jsonl data/train.jsonl --val_jsonl data/val.jsonl --image_root data --output_dir outputs/exp --use_wandbB
