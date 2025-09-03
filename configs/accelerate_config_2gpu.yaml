@@ -1,0 +1,8 @@
+# Use with: accelerate launch --config_file configs/accelerate_config_2gpu.yaml train_vlm.py ...
+compute_environment: LOCAL_MACHINE
+distributed_type: DEEPSPEED
+mixed_precision: bf16
+num_machines: 1
+num_processes: 2
+machine_rank: 0
+use_cpu: false
