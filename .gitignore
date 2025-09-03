@@ -1,4 +1,12 @@
 env
-venv
+.venv
 *env
-*venv
+*.venv
+outputs/
+wandb/
+__pycache__/
+*.pt
+*.bin
+*.safetensors
+*.log
+data
