@@ -15,6 +15,8 @@ from transformers import (
     Trainer,
     set_seed,
 )
+from transformers import Qwen2VLForConditionalGeneration, AutoTokenizer, AutoProcessor
+
 from data_utils import PhysicsVLMJsonlDataset, VLMDataCollator
 from utils.model_utils import (
     load_processor, load_4bit_model, prepare_for_kbit, freeze_vision_encoder,
@@ -75,7 +77,18 @@ def main():
 
     # 1) Processor & Model
     processor = load_processor(args.model_name_or_path)
-    model = load_4bit_model(args.model_name_or_path, torch_dtype=torch.bfloat16, device_map="auto")
+    #model = load_4bit_model(args.model_name_or_path, torch_dtype=torch.bfloat16, device_map="auto")
+    # device_id = torch.cuda.current_device()
+    # model = load_4bit_model(
+    #     args.model_name_or_path,
+    #     torch_dtype=torch.bfloat16,
+    #     device_map={"": device_id},
+    # )
+    
+    model = Qwen2VLForConditionalGeneration.from_pretrained(
+        "Qwen/Qwen2-VL-7B-Instruct", torch_dtype="auto", device_map="auto"
+    )
+
     model = prepare_for_kbit(model)
     freeze_vision_encoder(model)
 
@@ -100,6 +113,7 @@ def main():
 
     # 3) QLoRA on LLM blocks via PEFT
     llm_targets = [t.strip() for t in args.llm_target_modules.split(",") if t.strip()]
+    
     model = apply_llm_qlora(
         model,
         target_modules=llm_targets,
